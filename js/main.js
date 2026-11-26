@@ -416,6 +416,32 @@
     try { const u = sessionStorage.getItem('malta:wa'); if (u && u.indexOf('https://wa.me/553187637599') === 0) a.href = u; } catch (x) {}
   }
 
+  /* ---------- MURAL (/portfolio): filtro por tipo e nicho ---------- */
+  function muralFilter() {
+    const tabs = document.querySelectorAll('[data-mural-filter]');
+    const tiles = Array.from(document.querySelectorAll('.mtile'));
+    const out = document.querySelector('[data-mural-count]');
+    if (!tabs.length || !tiles.length) return;
+    tiles.forEach(t => {
+      if (gsap && !reduce) t._rev = gsap.from(t, { scrollTrigger: { trigger: t, start: 'top 94%' }, y: 40, opacity: 0, duration: .8, ease: 'expo.out' });
+    });
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      const f = tab.dataset.muralFilter;
+      const [kind, val] = f.split(':');
+      tabs.forEach(b => b.setAttribute('aria-pressed', String(b === tab)));
+      const vis = [];
+      tiles.forEach(t => {
+        const show = f === 'all' || (kind === 'type' ? (val === 'site' ? t.dataset.type !== 'lp' : t.dataset.type === val) : t.dataset.sector === val);
+        t.hidden = !show;
+        if (show) vis.push(t);
+      });
+      if (out) out.textContent = vis.length;
+      vis.forEach(t => { if (t._rev) { if (t._rev.scrollTrigger) t._rev.scrollTrigger.kill(); t._rev.progress(1).kill(); t._rev = null; } });
+      if (gsap && !reduce) gsap.fromTo(vis.slice(0, 16), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'expo.out', stagger: .03, clearProps: 'transform,opacity' });
+      if (ScrollTrigger) ScrollTrigger.refresh();
+    }));
+  }
+
   /* ---------- BLACK FRIDAY: faixas + popup do cupom (até 01/12) ---------- */
   function blackFriday() {
     const END = new Date('2026-12-02T00:00:00-03:00'); // vale até o fim de 01/12 (horário de Brasília)
@@ -540,6 +566,7 @@
     contactForm();
     trackClicks();
     blackFriday();
+    muralFilter();
     thanks();
     process();
     services();

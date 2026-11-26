@@ -952,3 +952,53 @@ body.modal-open .wa-float{opacity:0;pointer-events:none}
    ============================================================ */
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text}
+
+/* ============================================================
+   MURAL DE PROJETOS (/portfolio)
+   ============================================================ */
+.mural-hero{border-bottom:0;padding-bottom:4vh}
+.mural-hero .phero__title{max-width:none}
+.mural{padding:2vh var(--gutter) 14vh;position:relative}
+.mural__tabs{margin:0 0 18px}
+.mural__count{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:var(--grey);
+  margin-bottom:30px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.mural__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2vw,30px) clamp(14px,1.6vw,24px)}
+.mtile{display:flex;flex-direction:column;gap:12px;color:inherit;min-width:0}
+.mtile[hidden]{display:none}
+.mtile__shot{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:8px;
+  border:1px solid var(--line);background:var(--bg-2);transition:border-color .5s var(--ease),transform .6s var(--ease)}
+.mtile__shot img{width:100%;height:100%;object-fit:cover;object-position:top center;
+  filter:brightness(.88);transition:transform .9s var(--ease),filter .6s var(--ease)}
+.mtile__shot::after{content:"↗";position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;
+  background:var(--white);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:14px;
+  opacity:0;transform:scale(.5);transition:.5s var(--ease)}
+.mtile:hover .mtile__shot{border-color:rgba(243,242,239,.4);transform:translateY(-4px)}
+.mtile:hover .mtile__shot img{transform:scale(1.05);filter:none}
+.mtile:hover .mtile__shot::after{opacity:1;transform:scale(1)}
+.mtile:focus-visible{outline:none}
+.mtile:focus-visible .mtile__shot{outline:2px solid var(--white);outline-offset:3px}
+.mtile__meta{display:flex;flex-direction:column;gap:4px;padding:0 2px}
+.mtile__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mtile__idx,.mtile__type{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:var(--grey-2)}
+.mtile__type{text-transform:uppercase;color:var(--grey)}
+.mtile__name{font-weight:700;font-size:clamp(1rem,1.25vw,1.15rem);letter-spacing:-.01em;line-height:1.2}
+.mtile__desc{font-size:13px;color:var(--grey);line-height:1.4}
+.mtile__go{font-size:12px;font-weight:600;margin-top:4px;opacity:0;transform:translateX(-6px);transition:.45s var(--ease)}
+.mtile:hover .mtile__go,.mtile:focus-visible .mtile__go{opacity:1;transform:none}
+@media (max-width:1200px){.mural__grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){.mural__grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+  .mural__grid{grid-template-columns:repeat(2,1fr);gap:22px 12px}
+  .mtile__desc{font-size:12px}
+  .mtile__go{display:none}
+  .mtile__shot img{filter:none}
+  .mtile__shot::after{opacity:1;transform:scale(1);width:28px;height:28px;font-size:12px;top:8px;right:8px}
+}
+
+/* chamada para o mural na home */
+.mural-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  margin-top:56px;padding:28px 30px;border:1px solid var(--line-2);border-radius:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+.mural-cta b{display:block;font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(1.3rem,2.6vw,1.9rem);letter-spacing:-.02em}
+.mural-cta > span:first-child > span{display:block;color:var(--grey);font-size:.95rem;margin-top:4px}
+.mural-cta:hover .btn i{transform:translateX(4px)}
